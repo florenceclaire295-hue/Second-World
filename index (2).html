@@ -1,0 +1,799 @@
+<html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Second World | Immersive Experiences</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+    <!-- Google Fonts - Playfair Display for elegant script-like text -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&amp;family=Montserrat:wght@300;400;600;700&amp;display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#E63946',
+                        secondary: '#1D3557',
+                        accent: '#F1FAEE',
+                        dark: '#0D1B2A',
+                        light: '#F1FAEE'
+                    },
+                    fontFamily: {
+                        'playfair': ['"Playfair Display"', 'serif'],
+                        'montserrat': ['Montserrat', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-shadow {
+                text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            }
+            .text-shadow-lg {
+                text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.7);
+            }
+            .animate-float {
+                animation: float 6s ease-in-out infinite;
+            }
+            .parallax {
+                background-attachment: fixed;
+                background-position: center;
+                background-repeat: no-repeat;
+                background-size: cover;
+            }
+            .backdrop-blur {
+                backdrop-filter: blur(8px);
+            }
+            .logo-container {
+                display: inline-block;
+                transition: transform 0.3s ease;
+            }
+            .logo-container:hover {
+                transform: scale(1.05);
+            }
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: theme('colors.dark');
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: theme('colors.primary');
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: #d62839;
+        }
+    </style>
+</head>
+<body class="font-montserrat bg-dark text-light overflow-x-hidden">
+    <!-- Navigation -->
+    <nav id="main-nav" class="fixed w-full z-50 transition-all duration-300 bg-transparent">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <!-- Logo as image - 导航栏Logo宽度固定为90px -->
+            <a href="#" class="logo-container">
+                <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/c0f1a8abb90e4c7c92aef52222fa2268~tplv-a9rns2rl98-image.image?rcl=202510022051327101E94BED57E4B995F1&amp;rk3s=8e244e95&amp;rrcfp=e75484ac&amp;x-expires=1760014292&amp;x-signature=BHOUqrN6giOUaJkYLPTvbWub%2F0s%3D" alt="Second World Logo" class="w-[90px] h-auto object-contain" id="logo-image">
+            </a>
+            
+            <!-- Desktop Navigation -->
+            <div class="hidden md:flex space-x-8 items-center">
+                <a href="#experiences" class="hover:text-primary transition-colors duration-300">Games</a>
+                <a href="#about" class="hover:text-primary transition-colors duration-300">&nbsp;Philosophy</a>
+                <a href="#locations" class="hover:text-primary transition-colors duration-300">Locations</a>
+                <a href="#merchandise" class="hover:text-primary transition-colors duration-300">Merchandise</a>
+                <a href="#book" class="bg-primary hover:bg-primary/90 text-light px-6 py-2 rounded-full transition-all duration-300 transform hover:scale-105">
+                    Book Now
+                </a>
+            </div>
+            
+            <!-- Mobile menu button -->
+            <button id="menu-toggle" class="md:hidden text-2xl text-light focus:outline-none">
+                <i class="fa fa-bars"></i>
+            </button>
+        </div>
+        
+        <!-- Mobile Navigation -->
+        <div id="mobile-menu" class="md:hidden bg-dark/95 backdrop-blur hidden">
+            <div class="container mx-auto px-4 py-4 flex flex-col space-y-4">
+                <a href="#experiences" class="py-2 hover:text-primary transition-colors duration-300">Experiences</a>
+                <a href="#about" class="py-2 hover:text-primary transition-colors duration-300">Our Story</a>
+                <a href="#locations" class="py-2 hover:text-primary transition-colors duration-300">Locations</a>
+                <a href="#merchandise" class="py-2 hover:text-primary transition-colors duration-300">Merchandise</a>
+                <a href="#book" class="bg-primary hover:bg-primary/90 text-light px-6 py-3 rounded-full text-center transition-all duration-300">
+                    Book Now
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/155a810b9bb044948e8ce8632d57bb76~tplv-a9rns2rl98-image.image?rcl=20251002195830FFA0D5FB2C8AD9B59BCD&amp;rk3s=8e244e95&amp;rrcfp=2609e108&amp;x-expires=1760011115&amp;x-signature=bdBMxi1dmQVH11vuNFHPTMn2IWg%3D" alt="Mysterious landscape with fog and trees" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-dark/60"></div>
+        </div>
+        
+        <div class="container mx-auto px-4 z-10 text-center">
+            <!-- Hero section logo - 放大首页中心图片 -->
+            <div class="mb-4"> <!-- 减少了logo底部的margin，使按钮上移 -->
+                <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/c722f93263114733855fa7bdb50d5810~tplv-a9rns2rl98-image.image?rcl=2025100220324946B83E3BB975027B559B&amp;rk3s=8e244e95&amp;rrcfp=e75484ac&amp;x-expires=1760013173&amp;x-signature=AMSMxQYmmPG5dQKnTLqleQZPxAc%3D" alt="Second World" class="w-[clamp(320px,70vw,600px)] h-auto mx-auto object-contain animate-float" id="hero-logo">
+            </div>
+            <p class="text-[clamp(1.2rem,3vw,1.8rem)] max-w-3xl mx-auto mb-6 text-light/90"></p> <!-- 减少了段落底部的margin，使按钮上移 -->
+            <div class="flex flex-col sm:flex-row justify-center gap-4 -mt-4"> <!-- 增加了负margin使按钮整体上移 -->
+                <a href="#experiences" class="bg-primary hover:bg-primary/90 text-light px-6 py-3 rounded-full text-base transition-all duration-300 transform hover:scale-105">Explore Games</a>
+                <a href="#book" class="bg-transparent border-2 border-light hover:border-primary hover:text-primary text-light px-6 py-3 rounded-full text-base transition-all duration-300">Book Now</a>
+            </div>
+        </div>
+        
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <a href="#experiences" class="text-light text-3xl opacity-80 hover:opacity-100 transition-opacity">
+                <i class="fa fa-chevron-down"></i>
+            </a>
+        </div>
+    </header>
+
+    <!-- Experiences Section -->
+    <section id="experiences" class="py-20 bg-secondary">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(2.5rem,5vw,4rem)] font-playfair font-bold mb-4 text-light">
+                    Our <span class="text-primary italic">Games</span>
+                </h2>
+                <p class="text-lg text-light/80 max-w-3xl mx-auto">Choose your adventure from our carefully crafted escape rooms, each with unique themes and challenges.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Experience 1 - 添加了跳转链接 -->
+                <div class="group relative rounded-lg overflow-hidden shadow-xl transform transition-all duration-500 hover:-translate-y-2 cursor-pointer" onclick="window.location.href='https://my.matterportvr.cn/show/?m=2BPrdN41cRF'">
+                    <div class="h-80 overflow-hidden">
+                        <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/742d4239a72e4a07ae4630e37fd2c997~tplv-a9rns2rl98-image.image?rcl=202510052026480496959AAFF77446377E&amp;rk3s=8e244e95&amp;rrcfp=e75484ac&amp;x-expires=1760272011&amp;x-signature=Escx%2Fv6%2FG44F6nZKX0UeNyJ%2BnHM%3D" alt="Mystical forest scene with ancient ruins" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    </div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark to-transparent opacity-80"></div>
+                    <div class="absolute bottom-0 left-0 p-6 w-full">
+                        <h3 class="text-2xl font-playfair font-bold text-light mb-2">Battle Academy</h3>
+                        <p class="text-light/90 mb-4"></p>
+                        <div class="flex justify-between items-center">
+                            <span class="bg-primary/90 text-light px-3 py-1 rounded-full text-sm">90 min</span>
+                            <a href="https://my.matterportvr.cn/show/?m=2BPrdN41cRF" class="text-light hover:text-primary transition-colors duration-300 font-medium">
+                                Explore <i class="fa fa-arrow-right ml-1"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Experience 2 -->
+                <div class="group relative rounded-lg overflow-hidden shadow-xl transform transition-all duration-500 hover:-translate-y-2">
+                    <div class="h-80 overflow-hidden">
+                        <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/353601bf269c46378828ebe5b97ede68~tplv-a9rns2rl98-image.image?rcl=20251005202815E8C2F646B3ADE607BBAD&amp;rk3s=8e244e95&amp;rrcfp=e75484ac&amp;x-expires=1760272096&amp;x-signature=71ArR691OXtwZSDNZi4%2Fy6vyJCE%3D" alt="Abandoned futuristic laboratory with glowing elements" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    </div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark to-transparent opacity-80"></div>
+                    <div class="absolute bottom-0 left-0 p-6 w-full">
+                        <h3 class="text-2xl font-playfair font-bold text-light mb-2">Murder at&nbsp; the Maner</h3>
+                        <p class="text-light/90 mb-4"></p>
+                        <div class="flex justify-between items-center">
+                            <span class="bg-primary/90 text-light px-3 py-1 rounded-full text-sm">60 min</span>
+                            <a href="#book" class="text-light hover:text-primary transition-colors duration-300 font-medium">
+                                Book Now <i class="fa fa-arrow-right ml-1"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Experience 3 -->
+                <div class="group relative rounded-lg overflow-hidden shadow-xl transform transition-all duration-500 hover:-translate-y-2">
+                    <div class="h-80 overflow-hidden">
+                        <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/906bc4f1dca9414286782116f91f8b3c~tplv-a9rns2rl98-image.image?rcl=20251005203005D09B08E293E2C74CB2BE&amp;rk3s=8e244e95&amp;rrcfp=e75484ac&amp;x-expires=1760272209&amp;x-signature=oeHyG8gB%2B9szEoEF%2Fpi4BYQWeNw%3D" alt="Ancient temple with mysterious symbols" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    </div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark to-transparent opacity-80"></div>
+                    <div class="absolute bottom-0 left-0 p-6 w-full">
+                        <h3 class="text-2xl font-playfair font-bold text-light mb-2">The Haunted Asylum</h3>
+                        <p class="text-light/90 mb-4"></p>
+                        <div class="flex justify-between items-center">
+                            <span class="bg-primary/90 text-light px-3 py-1 rounded-full text-sm">75 min</span>
+                            <a href="#book" class="text-light hover:text-primary transition-colors duration-300 font-medium">
+                                Book Now <i class="fa fa-arrow-right ml-1"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <a href="#" class="inline-flex items-center bg-transparent border-2 border-primary text-primary hover:bg-primary hover:text-light px-8 py-3 rounded-full transition-all duration-300">
+                    View All Experiences <i class="fa fa-long-arrow-right ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Parallax Divider with updated background image -->
+    <div class="h-64 parallax" style="background-image: url('https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/523c595fa1e6489a959b431616daa84f~tplv-a9rns2rl98-image.image?rcl=202510021949052F587682AABDDD9507A6&amp;rk3s=8e244e95&amp;rrcfp=2609e108&amp;x-expires=1760010549&amp;x-signature=WahFIYyNY8VpOLIGK4%2BzkbNFcdI%3D')">
+        <div class="h-full w-full bg-dark/50 flex items-center justify-center">
+            <p class="text-[clamp(1.5rem,3vw,2.5rem)] font-playfair text-light text-center px-4 text-shadow">"Create the ultimate sensory experience and blur the line between reality and virtuality."</p>
+        </div>
+    </div>
+
+    <!-- About/Brand Philosophy Section -->
+    <section id="about" class="py-20 bg-dark">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="order-2 lg:order-1">
+                    <h2 class="text-[clamp(2.5rem,5vw,4rem)] font-playfair font-bold mb-6 text-light">
+                        Our <span class="text-primary italic">Philosophy</span>
+                    </h2>
+                    <p class="text-light/90 text-lg mb-6">At Second World, we believe that reality is just one possibility among many. Our philosophy is ：Crafting content with dedication to bring joy to more people and create a “Second World” in the hearts of our players.</p>
+                    <p class="text-light/90 text-lg mb-8">We are committed to offering an immersive，competitive escape room experience that provides players not only with challenges but also with profound emotional resonance.</p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                        <div class="flex items-start">
+                            <div class="bg-primary/20 p-3 rounded-full mr-4">
+                                <i class="fa fa-lightbulb-o text-primary text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-light mb-2">Imagination</h3>
+                                <p class="text-light/80">We believe imagination is the foundation of all progress and discovery.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="bg-primary/20 p-3 rounded-full mr-4">
+                                <i class="fa fa-users text-primary text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-light mb-2">Connection</h3>
+                                <p class="text-light/80">Shared experiences create bonds that transcend ordinary interaction.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="bg-primary/20 p-3 rounded-full mr-4">
+                                <i class="fa fa-key text-primary text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-light mb-2">Discovery</h3>
+                                <p class="text-light/80">True understanding comes from exploring beyond our comfort zones.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="bg-primary/20 p-3 rounded-full mr-4">
+                                <i class="fa fa-heart text-primary text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-light mb-2">Wonder</h3>
+                                <p class="text-light/80">Maintaining a sense of wonder keeps us connected to our humanity.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <a href="#" class="inline-block bg-primary hover:bg-primary/90 text-light px-8 py-3 rounded-full transition-all duration-300 transform hover:scale-105">
+                        Our Full Story
+                    </a>
+                </div>
+                
+                <div class="order-1 lg:order-2 relative">
+                    <div class="relative z-10 rounded-lg overflow-hidden shadow-2xl transform rotate-2 hover:rotate-0 transition-transform duration-500">
+                        <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/005b062bd11a45558c5d6fb0ec544d80~tplv-a9rns2rl98-image.image?rcl=20251002201021C7213A0C73ABD9AEA14B&amp;rk3s=8e244e95&amp;rrcfp=e75484ac&amp;x-expires=1760011821&amp;x-signature=D0QXB9ob8TQAA1ETv3TSf%2BdJHUU%3D" alt="People immersed in an interactive experience" class="w-full h-auto">
+                    </div>
+                    <div class="absolute top-10 -right-10 w-3/4 h-3/4 bg-primary/20 rounded-lg -z-10 transform -rotate-6"></div>
+                    <div class="absolute -bottom-5 -left-5 w-1/2 h-1/2 bg-secondary/30 rounded-lg -z-10 transform rotate-6"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Locations Section with Southern California Map -->
+    <section id="locations" class="py-20 bg-secondary/50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(2.5rem,5vw,4rem)] font-playfair font-bold mb-4 text-light">
+                    Our <span class="text-primary italic">Locations</span>
+                </h2>
+                <p class="text-lg text-light/80 max-w-3xl mx-auto">
+                    Find your nearest Second World experience throughout Southern California. Each location offers unique adventures in carefully chosen settings.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="relative h-[500px] rounded-lg overflow-hidden shadow-xl">
+                    <!-- Southern California Map -->
+                    <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/a79a1e3daf0d4b54b0a69a4cecf8eee9~tplv-a9rns2rl98-image.image?rcl=20251005202131A359A12451B9C35C01FB&amp;rk3s=8e244e95&amp;rrcfp=e75484ac&amp;x-expires=1760271691&amp;x-signature=1wnu4xLJaE4xkzgH221uvt4uMzk%3D" alt="Map of Southern California highlighting our locations" class="w-full h-full object-cover">
+                </div>
+                
+                <div>
+                    <h3 class="text-3xl font-playfair font-bold text-light mb-6">Visit Our Worlds</h3>
+                    
+                    <div class="space-y-6">
+                        <!-- LA Location -->
+                        <div class="bg-dark/50 p-6 rounded-lg hover:bg-dark/80 transition-colors duration-300">
+                            <h4 class="text-2xl font-bold text-light mb-2">Los Angeles</h4>
+                            <p class="text-light/80 mb-3">123 Fantasy Lane, Hollywood, CA 90028</p>
+                            <div class="flex items-center text-light/70 mb-4">
+                                <i class="fa fa-clock-o mr-2"></i>
+                                <span>Open daily: 10am - 10pm</span>
+                            </div>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="bg-primary/20 text-primary text-sm px-3 py-1 rounded-full">Battle: Forest</span>
+                                <span class="bg-primary/20 text-primary text-sm px-3 py-1 rounded-full">Battle: Tech</span>
+                            </div>
+                            <a href="#book" class="text-primary hover:text-primary/80 font-medium">Book experience <i class="fa fa-arrow-right ml-1"></i></a>
+                        </div>
+                        
+                        <!-- More locations button -->
+                        <a href="#" class="inline-flex items-center text-light hover:text-primary transition-colors duration-300 font-medium">
+                            View all locations <i class="fa fa-long-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Merchandise Section -->
+    <section id="merchandise" class="py-20 bg-dark">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(2.5rem,5vw,4rem)] font-playfair font-bold mb-4 text-light">
+                    <span class="text-primary italic">Merchandise</span>
+                </h2>
+                <p class="text-lg text-light/80 max-w-3xl mx-auto">
+                    Take a piece of Second World home with you. Our exclusive merchandise lets you carry the magic wherever you go.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Merchandise Item 1 -->
+                <div class="group bg-secondary/30 rounded-lg overflow-hidden transform transition-all duration-300 hover:-translate-y-2 hover:shadow-lg hover:shadow-primary/10">
+                    <div class="h-64 overflow-hidden">
+                        <img src="https://p9-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/d190e2200b7e4b569463968476aae2ab~tplv-a9rns2rl98-image.image?rcl=202510091331378BF586E2B8BEA2529870&amp;rk3s=8e244e95&amp;rrcfp=e75484ac&amp;x-expires=1760592698&amp;x-signature=a%2Btztb2fax7r7kANAPlWAZ%2FPGAk%3D" alt="Second World branded journal with mystical designs" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-light mb-2">Commemorative ticket stub</h3>
+                        <p class="text-light/70 text-sm mb-4">A collectible item marking a significant event, holding historical value.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-primary font-bold text-lg">$6.99</span>
+                            <button class="bg-primary/20 hover:bg-primary text-primary hover:text-light p-2 rounded-full transition-colors duration-300">
+                                <i class="fa fa-shopping-cart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Merchandise Item 2 -->
+                <div class="group bg-secondary/30 rounded-lg overflow-hidden transform transition-all duration-300 hover:-translate-y-2 hover:shadow-lg hover:shadow-primary/10">
+                    <div class="h-64 overflow-hidden">
+                        <img src="https://p9-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/8750980e24994ed5b0bef57d906346fd~tplv-a9rns2rl98-image.image?rcl=20251010231951D7CF2D20D66C592540C8&amp;rk3s=8e244e95&amp;rrcfp=e75484ac&amp;x-expires=1760714391&amp;x-signature=Oypy5TMfaWguQ3n9qiBg%2FKNfeLQ%3D" alt="Second World branded compass with glowing elements" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-light mb-2">Commemorative pin</h3>
+                        <p class="text-light/70 text-sm mb-4">A commemorative pin is a small，collectible accessory designed to commemorate a significant event.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-primary font-bold text-lg">$4.99</span>
+                            <button class="bg-primary/20 hover:bg-primary text-primary hover:text-light p-2 rounded-full transition-colors duration-300">
+                                <i class="fa fa-shopping-cart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Merchandise Item 3 -->
+                <div class="group bg-secondary/30 rounded-lg overflow-hidden transform transition-all duration-300 hover:-translate-y-2 hover:shadow-lg hover:shadow-primary/10">
+                    <div class="h-64 overflow-hidden">
+                        <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/b80961b33dba4cf581620ccd4e7cffe3~tplv-a9rns2rl98-image.image?rcl=202510102320186A38DC5D934C6A39B9B2&amp;rk3s=8e244e95&amp;rrcfp=e75484ac&amp;x-expires=1760714419&amp;x-signature=fiz3Nv1Drn7VU3C5NiX8RnKUvC0%3D" alt="Second World hoodie with subtle logo" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-light mb-2">Badge</h3>
+                        <p class="text-light/70 text-sm mb-4">A badge symbolizes achievement， recognition ，often worn to showcase accomplishments.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-primary font-bold text-lg">$10.59</span>
+                            <button class="bg-primary/20 hover:bg-primary text-primary hover:text-light p-2 rounded-full transition-colors duration-300">
+                                <i class="fa fa-shopping-cart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Merchandise Item 4 -->
+                <div class="group bg-secondary/30 rounded-lg overflow-hidden transform transition-all duration-300 hover:-translate-y-2 hover:shadow-lg hover:shadow-primary/10">
+                    <div class="h-64 overflow-hidden">
+                        <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/0c349cfa47154ae1b00b73f3f3a9ce3e~tplv-a9rns2rl98-image.image?rcl=202510102320491282201672D629F05011&amp;rk3s=8e244e95&amp;rrcfp=e75484ac&amp;x-expires=1760714456&amp;x-signature=lrytuIvq1gspxATwVXhsbpXhSm0%3D" alt="Mystery box with Second World branding" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-light mb-2">Postcard</h3>
+                        <p class="text-light/70 text-sm mb-4">A postcard is a small，often used to share messages or memories.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-primary font-bold text-lg">$3.59</span>
+                            <button class="bg-primary/20 hover:bg-primary text-primary hover:text-light p-2 rounded-full transition-colors duration-300">
+                                <i class="fa fa-shopping-cart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <a href="#" class="inline-flex items-center bg-transparent border-2 border-primary text-primary hover:bg-primary hover:text-light px-8 py-3 rounded-full transition-all duration-300">
+                    Explore Full Collection <i class="fa fa-long-arrow-right ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Section -->
+    <section id="book" class="py-20 bg-secondary relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-1/2 h-full opacity-10">
+            <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/521230d26325417eab87eb58c162e253~tplv-a9rns2rl98-image.image?rcl=202510052021491EBE0FAB2E175C27A384&amp;rk3s=8e244e95&amp;rrcfp=e75484ac&amp;x-expires=1760271711&amp;x-signature=QzfykwJeXRAHI7GqDcRajLGKar8%3D" alt="" class="w-full h-full object-cover">
+        </div>
+        
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="max-w-3xl">
+                <h2 class="text-[clamp(2.5rem,5vw,4rem)] font-playfair font-bold mb-6 text-light">
+                    Begin Your <span class="text-primary italic">Journey</span>
+                </h2>
+                <p class="text-light/90 text-lg mb-10">
+                    Reserve your spot in the Second World. Choose your experience, location, and preferred time to embark on an adventure unlike any other.
+                </p>
+                
+                <form class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="experience" class="block text-light mb-2">Experience</label>
+                            <select id="experience" class="w-full bg-dark/50 border border-light/20 rounded-lg px-4 py-3 text-light focus:outline-none focus:border-primary transition-colors">
+                                <option value="">Select an experience</option>
+                                <option value="battle-forest">Battle: Forest</option>
+                                <option value="battle-tech">Battle: Tech</option>
+                                <option value="battle-legacy">Battle: Legacy</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label for="location" class="block text-light mb-2">Location</label>
+                            <select id="location" class="w-full bg-dark/50 border border-light/20 rounded-lg px-4 py-3 text-light focus:outline-none focus:border-primary transition-colors">
+                                <option value="">Select a location</option>
+                                <option value="la">Los Angeles</option>
+                                <option value="sd">San Diego</option>
+                                <option value="oc">Orange County</option>
+                                <option value="ps">Palm Springs</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="date" class="block text-light mb-2">Date</label>
+                            <input type="date" id="date" class="w-full bg-dark/50 border border-light/20 rounded-lg px-4 py-3 text-light focus:outline-none focus:border-primary transition-colors">
+                        </div>
+                        
+                        <div>
+                            <label for="time" class="block text-light mb-2">Time</label>
+                            <select id="time" class="w-full bg-dark/50 border border-light/20 rounded-lg px-4 py-3 text-light focus:outline-none focus:border-primary transition-colors">
+                                <option value="">Select a time</option>
+                                <option value="10:00">10:00 AM</option>
+                                <option value="11:30">11:30 AM</option>
+                                <option value="13:00">1:00 PM</option>
+                                <option value="14:30">2:30 PM</option>
+                                <option value="16:00">4:00 PM</option>
+                                <option value="17:30">5:30 PM</option>
+                                <option value="19:00">7:00 PM</option>
+                                <option value="20:30">8:30 PM</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label for="guests" class="block text-light mb-2">Number of Guests</label>
+                        <select id="guests" class="w-full bg-dark/50 border border-light/20 rounded-lg px-4 py-3 text-light focus:outline-none focus:border-primary transition-colors">
+                            <option value="">Select number of guests</option>
+                            <option value="1">1 Person</option>
+                            <option value="2">2 People</option>
+                            <option value="3">3 People</option>
+                            <option value="4">4 People</option>
+                            <option value="5">5 People</option>
+                            <option value="6">6 People</option>
+                            <option value="7+">7+ People (Special Arrangement)</option>
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <label for="email" class="block text-light mb-2">Email Address</label>
+                        <input type="email" id="email" placeholder="your.email@example.com" class="w-full bg-dark/50 border border-light/20 rounded-lg px-4 py-3 text-light focus:outline-none focus:border-primary transition-colors">
+                    </div>
+                    
+                    <button type="submit" class="w-full bg-primary hover:bg-primary/90 text-light font-bold py-4 rounded-lg transition-all duration-300 transform hover:scale-[1.02]">
+                        Reserve Your Experience
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="py-20 bg-dark">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(2.5rem,5vw,4rem)] font-playfair font-bold mb-4 text-light">
+                    What Our <span class="text-primary italic">Travelers</span> Say
+                </h2>
+                <p class="text-lg text-light/80 max-w-3xl mx-auto">
+                    Hear from those who have crossed into the Second World and returned with stories to tell.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="bg-secondary/20 p-8 rounded-lg relative">
+                    <div class="text-primary text-6xl absolute top-4 right-4 opacity-20">
+                        <i class="fa fa-quote-right"></i>
+                    </div>
+                    <div class="text-yellow-400 mb-4">
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                    </div>
+                    <p class="text-light/90 mb-6 relative z-10">
+                        "Battle: Forest was incredible! The combat challenges felt realistic yet fun, and the teamwork aspect made it even more enjoyable. Definitely coming back for the other Battle experiences!"
+                    </p>
+                    <div class="flex items-center">
+                        <img src="https://picsum.photos/id/1012/100/100" alt="Sarah J." class="w-12 h-12 rounded-full object-cover mr-4">
+                        <div>
+                            <h4 class="font-bold text-light">Sarah J.</h4>
+                            <p class="text-light/60 text-sm">Battle: Forest Explorer</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 2 -->
+                <div class="bg-secondary/20 p-8 rounded-lg relative">
+                    <div class="text-primary text-6xl absolute top-4 right-4 opacity-20">
+                        <i class="fa fa-quote-right"></i>
+                    </div>
+                    <div class="text-yellow-400 mb-4">
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                    </div>
+                    <p class="text-light/90 mb-6 relative z-10">
+                        "The technology in Battle: Tech was mind-blowing. My team and I had to work together to overcome each combat scenario, and the puzzles were perfectly balanced. Best escape room I've ever tried!"
+                    </p>
+                    <div class="flex items-center">
+                        <img src="https://picsum.photos/id/1013/100/100" alt="Michael T." class="w-12 h-12 rounded-full object-cover mr-4">
+                        <div>
+                            <h4 class="font-bold text-light">Michael T.</h4>
+                            <p class="text-light/60 text-sm">Battle: Tech Adventurer</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 3 -->
+                <div class="bg-secondary/20 p-8 rounded-lg relative">
+                    <div class="text-primary text-6xl absolute top-4 right-4 opacity-20">
+                        <i class="fa fa-quote-right"></i>
+                    </div>
+                    <div class="text-yellow-400 mb-4">
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star-half-o"></i>
+                    </div>
+                    <p class="text-light/90 mb-6 relative z-10">
+                        "Battle: Legacy transported us to another era. The historical accuracy combined with exciting combat challenges made for an unforgettable experience. Worth every penny!"
+                    </p>
+                    <div class="flex items-center">
+                        <img src="https://picsum.photos/id/1014/100/100" alt="Elena K." class="w-12 h-12 rounded-full object-cover mr-4">
+                        <div>
+                            <h4 class="font-bold text-light">Elena K.</h4>
+                            <p class="text-light/60 text-sm">Battle: Legacy Seeker</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="py-16 bg-primary relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-full opacity-10">
+            <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/b5a547a7c41c4eafa0dbc4b7ecc10319~tplv-a9rns2rl98-image.image?rcl=2025100520231806FBEDE0526E2D4B747D&amp;rk3s=8e244e95&amp;rrcfp=2609e108&amp;x-expires=1760271803&amp;x-signature=qU%2BMbqKoo2qsH6FfqDYxDHpNhjA%3D" alt="" class="w-full h-full object-cover">
+        </div>
+        
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="max-w-3xl mx-auto text-center">
+                <h2 class="text-[clamp(2rem,4vw,3rem)] font-playfair font-bold mb-4 text-light">
+                    Join Our <span class="italic text-dark">Adventurers</span> Guild
+                </h2>
+                <p class="text-light/90 text-lg mb-8">
+                    Subscribe to receive exclusive offers, early access to new experiences, and secrets from beyond the veil.
+                </p>
+                
+                <form class="flex flex-col sm:flex-row gap-4 max-w-xl mx-auto">
+                    <input type="email" placeholder="Your email address" class="flex-grow bg-light/90 text-dark px-6 py-4 rounded-full focus:outline-none focus:ring-2 focus:ring-dark transition-all">
+                    <button type="submit" class="bg-dark hover:bg-dark/80 text-light px-8 py-4 rounded-full font-bold transition-all duration-300 whitespace-nowrap">Subscribe Now</button>
+                </form>
+                
+                <p class="text-light/70 text-sm mt-4">
+                    By subscribing, you agree to our Privacy Policy and consent to receive updates from Second World.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark pt-16 pb-8 border-t border-light/10">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-16">
+                <div>
+                    <!-- Footer logo -->
+                    <div class="mb-6">
+                        <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/f32bba6e83ed47418ae2f09bf07a1b91~tplv-a9rns2rl98-image.image?rcl=202510022037043A99413622BF98C5105D&amp;rk3s=8e244e95&amp;rrcfp=e75484ac&amp;x-expires=1760013427&amp;x-signature=BN1mdbU1g99mplPPtZj3YYla4ow%3D" alt="Second World Logo" class="w-48 h-auto object-contain">
+                    </div>
+                    <p class="text-light/70 mb-6"></p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-light/70 hover:text-primary transition-colors text-xl">
+                            <i class="fa fa-facebook"></i>
+                        </a>
+                        <a href="#" class="text-light/70 hover:text-primary transition-colors text-xl">
+                            <i class="fa fa-instagram"></i>
+                        </a>
+                        <a href="#" class="text-light/70 hover:text-primary transition-colors text-xl">
+                            <i class="fa fa-twitter"></i>
+                        </a>
+                        <a href="#" class="text-light/70 hover:text-primary transition-colors text-xl">
+                            <i class="fa fa-youtube-play"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-xl font-bold text-light mb-6">Quick Links</h3>
+                    <ul class="space-y-3">
+                        <li><a href="#experiences" class="text-light/70 hover:text-primary transition-colors">Games</a></li>
+                        <li><a href="#about" class="text-light/70 hover:text-primary transition-colors">Our Philosophy</a></li>
+                        <li><a href="#locations" class="text-light/70 hover:text-primary transition-colors">Locations</a></li>
+                        <li><a href="#merchandise" class="text-light/70 hover:text-primary transition-colors">Merchandise</a></li>
+                        <li><a href="#book" class="text-light/70 hover:text-primary transition-colors">Book Now</a></li>
+                        <li><a href="#" class="text-light/70 hover:text-primary transition-colors">Gift Cards</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-xl font-bold text-light mb-6">Support</h3>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-light/70 hover:text-primary transition-colors">FAQs</a></li>
+                        <li><a href="#" class="text-light/70 hover:text-primary transition-colors">Safety Information</a></li>
+                        <li><a href="#" class="text-light/70 hover:text-primary transition-colors">Accessibility</a></li>
+                        <li><a href="#" class="text-light/70 hover:text-primary transition-colors">Cancellation Policy</a></li>
+                        <li><a href="#" class="text-light/70 hover:text-primary transition-colors">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-xl font-bold text-light mb-6">Contact</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fa fa-map-marker text-primary mt-1 mr-3"></i>
+                            <span class="text-light/70">123 Reality Lane, Los Angeles, CA 90001</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa fa-phone text-primary mr-3"></i>
+                            <span class="text-light/70">(555) 123-4567</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa fa-envelope text-primary mr-3"></i>
+                            <span class="text-light/70">info@SecondWorld.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-light/10 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-light/50 text-sm mb-4 md:mb-0">
+                    © 2023 Second World. All rights reserved.
+                </p>
+                <div class="flex space-x-6">
+                    <a href="#" class="text-light/50 hover:text-primary text-sm transition-colors">Privacy Policy</a>
+                    <a href="#" class="text-light/50 hover:text-primary text-sm transition-colors">Terms of Service</a>
+                    <a href="#" class="text-light/50 hover:text-primary text-sm transition-colors">Cookie Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Mobile menu toggle
+        const menuToggle = document.getElementById('menu-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        menuToggle.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            const icon = menuToggle.querySelector('i');
+            if (icon.classList.contains('fa-bars')) {
+                icon.classList.replace('fa-bars', 'fa-times');
+            } else {
+                icon.classList.replace('fa-times', 'fa-bars');
+            }
+        });
+        
+        // Navbar scroll effect
+        const navbar = document.getElementById('main-nav');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-dark/95', 'backdrop-blur', 'shadow-lg');
+                navbar.classList.remove('bg-transparent');
+            } else {
+                navbar.classList.remove('bg-dark/95', 'backdrop-blur', 'shadow-lg');
+                navbar.classList.add('bg-transparent');
+            }
+        });
+        
+        // Close mobile menu when clicking a link
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                const icon = menuToggle.querySelector('i');
+                icon.classList.replace('fa-times', 'fa-bars');
+            });
+        });
+        
+        // Animate elements on scroll
+        const animateOnScroll = () => {
+            const elements = document.querySelectorAll('.grid > div, section > div > h2');
+            
+            elements.forEach(element => {
+                const elementPosition = element.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                
+                if (elementPosition < windowHeight - 100) {
+                    element.classList.add('opacity-100', 'translate-y-0');
+                    element.classList.remove('opacity-0', 'translate-y-10');
+                }
+            });
+        };
+        
+        // Add initial animation classes
+        document.addEventListener('DOMContentLoaded', () => {
+            const elements = document.querySelectorAll('.grid > div, section > div > h2');
+            
+            elements.forEach(element => {
+                element.classList.add('transition-all', 'duration-700', 'opacity-0', 'translate-y-10');
+            });
+            
+            // Trigger initial animation
+            setTimeout(animateOnScroll, 300);
+        });
+        
+        // Listen for scroll events
+        window.addEventListener('scroll', animateOnScroll);
+    </script>
+    
+    
+    
+    </body></html>
